@@ -55,15 +55,13 @@ describe('OpenSpec repository contract', () => {
   })
 
   test('既存GraphifyとCodeGraphはlocal cache境界を維持し、自動refresh hookを要求しない', async () => {
-    const [mcp, codeGraph, graphifyIgnore, codeGraphIgnore, gitignore, lefthook] =
-      await Promise.all([
-        file(new URL('../../.mcp.json', import.meta.url)).json(),
-        file(new URL('../../codegraph.json', import.meta.url)).json(),
-        file(new URL('../../.graphifyignore', import.meta.url)).text(),
-        file(new URL('../../.codegraph/.gitignore', import.meta.url)).text(),
-        file(new URL('../../.gitignore', import.meta.url)).text(),
-        file(new URL('../../.config/lefthook.yml', import.meta.url)).text(),
-      ])
+    const [mcp, codeGraph, graphifyIgnore, gitignore, lefthook] = await Promise.all([
+      file(new URL('../../.mcp.json', import.meta.url)).json(),
+      file(new URL('../../codegraph.json', import.meta.url)).json(),
+      file(new URL('../../.graphifyignore', import.meta.url)).text(),
+      file(new URL('../../.gitignore', import.meta.url)).text(),
+      file(new URL('../../.config/lefthook.yml', import.meta.url)).text(),
+    ])
 
     expect(mcp).toMatchObject({
       mcpServers: {
@@ -78,8 +76,7 @@ describe('OpenSpec repository contract', () => {
       exclude: ['.claude/', '.Codex/', '.agent-room-worktrees/', '.codegraph/', 'graphify-out/'],
     })
     expect(graphifyIgnore).toContain('**/graphify-out/')
-    expect(codeGraphIgnore.trim().split('\n').slice(-2)).toEqual(['*', '!.gitignore'])
-    expect(gitignore.split('\n')).not.toContain('.codegraph/')
+    expect(gitignore.split('\n')).toContain('/.codegraph/')
     expect(gitignore).toContain('graphify-out/')
     // 2026-10-09: 島の管理 block が post-merge / post-rewrite で graphify-refresh を呼ぶ
     expect(lefthook).toContain('develop-tools:lefthook:post-merge:graphify-refresh')
