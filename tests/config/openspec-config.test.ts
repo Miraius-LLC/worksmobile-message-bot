@@ -54,33 +54,8 @@ describe('OpenSpec repository contract', () => {
     expect(workflow).toContain('run: bun run lint')
   })
 
-  test('既存GraphifyとCodeGraphはlocal cache境界を維持し、自動refresh hookを要求しない', async () => {
-    const [mcp, codeGraph, graphifyIgnore, gitignore, lefthook] = await Promise.all([
-      file(new URL('../../.mcp.json', import.meta.url)).json(),
-      file(new URL('../../codegraph.json', import.meta.url)).json(),
-      file(new URL('../../.graphifyignore', import.meta.url)).text(),
-      file(new URL('../../.gitignore', import.meta.url)).text(),
-      file(new URL('../../.config/lefthook.yml', import.meta.url)).text(),
-    ])
-
-    expect(mcp).toMatchObject({
-      mcpServers: {
-        codegraph: {
-          type: 'stdio',
-          command: 'codegraph',
-          args: ['serve', '--mcp'],
-        },
-      },
-    })
-    expect(codeGraph).toEqual({
-      exclude: ['.claude/', '.Codex/', '.agent-room-worktrees/', '.codegraph/', 'graphify-out/'],
-    })
-    expect(graphifyIgnore).toContain('**/graphify-out/')
-    expect(gitignore.split('\n')).toContain('/.codegraph/')
-    expect(gitignore).toContain('graphify-out/')
-    // 2026-10-09: 島の管理 block が post-merge / post-rewrite で graphify-refresh を呼ぶ
-    expect(lefthook).toContain('develop-tools:lefthook:post-merge:graphify-refresh')
-    expect(lefthook).toContain('develop-tools:lefthook:post-rewrite:graphify-refresh')
+  test('Lefthook は書き換え後に post-rewrite を使う', async () => {
+    const lefthook = await file(new URL('../../.config/lefthook.yml', import.meta.url)).text()
     expect(lefthook).toContain('post-rewrite:')
     expect(lefthook).not.toContain('post-rebase:')
   })

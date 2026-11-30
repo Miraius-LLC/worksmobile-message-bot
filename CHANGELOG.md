@@ -4,6 +4,10 @@ LINE WORKS Bot Webhook サーバーの整備履歴。完了の節目だけを残
 
 > 古い分は git 履歴に任せる。
 
+## 2026-12
+
+- **CodeGraph と Graphify を撤去した（2026-12-01/⏳、藤井決定）**: リポジトリ固有の設定と生成物の追跡・除外ルール、対応する検査を廃止した。
+
 ## 2026-11
 
 - **Bun とデプロイに使う依存を更新した（2026-11-26/[v0.0.2](https://github.com/Miraius-LLC/worksmobile-message-bot/releases/tag/v0.0.2)）**: mise と Docker の Bun を 1.4.5 に揃え、Hono 4.13.22、OpenSpec 2.2.0、Biome 2.6.9、Lefthook 2.2.4、Wrangler 4.168.0 と Wrangler Action v4.1.3 に更新した。
