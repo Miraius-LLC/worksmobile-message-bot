@@ -1,6 +1,6 @@
 # TODO.md と CHANGELOG.md
 
-この repo の直下 `TODO.md` と `CHANGELOG.md` の書き方である。数値の例外は作らない。検査には `.develop-tools/resolve pre-commit check-staged-docs`、退避には `.develop-tools/resolve ci archive-changelog` を使う。
+この repo の直下 `TODO.md` と `CHANGELOG.md` の書き方である。数値の例外は作らない。検査には `.config/develop-tools/resolve pre-commit check-staged-docs`、退避には `.config/develop-tools/resolve ci archive-changelog` を使う。旧配置の repo では、どちらも `.develop-tools/resolve` を使う。
 
 ## 役割
 
@@ -94,14 +94,18 @@ UTF-8 のバイト数である。
 `CHANGELOG.md` が 360,000 B 以下なら退避しない。超えたら、先に dry-run する。
 
 ```bash
-.develop-tools/resolve ci archive-changelog
+.config/develop-tools/resolve ci archive-changelog
 ```
+
+旧配置の repo では `.develop-tools/resolve ci archive-changelog` を実行する。
 
 問題がなければ `--yes` を付ける。
 
 ```bash
-.develop-tools/resolve ci archive-changelog --yes
+.config/develop-tools/resolve ci archive-changelog --yes
 ```
+
+旧配置の repo では `.develop-tools/resolve ci archive-changelog --yes` を実行する。
 
 古い月の節から、注記と空行を含む全文が 288,000 B 以下になるまで削る。当月の節は残す。当月が無ければ、存在する最新月を残す。削れる古い月が尽きて全文が 360,000 B 以下なら、その内容で成功する。360,001 B 以上ならファイルを変えず失敗する。
 
@@ -120,8 +124,10 @@ pre-commit が、stage された直下の `TODO.md` と `CHANGELOG.md` を見る
 同じ検査を手で走らせるときは、この repo の直下で次を実行する。
 
 ```bash
-.develop-tools/resolve pre-commit check-staged-docs
+.config/develop-tools/resolve pre-commit check-staged-docs
 ```
+
+旧配置の repo では `.develop-tools/resolve pre-commit check-staged-docs` を実行する。
 
 道具を取得できないとき、`pre-commit` は検査を省いて終了 0 で抜ける。stderr の「検査を省きます」を見たら検査は走っていない。
 
