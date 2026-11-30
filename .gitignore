@@ -98,3 +98,6 @@ graphify-out/
 
 .Codex/
 .codex/settings.local.json
+
+# CodeGraph generated index
+/.codegraph/
