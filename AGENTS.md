@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=749927d12f7d0a3f485d2f74e192f5d3a78f586fa6ddbbd205785878b98f3ff9 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=58f374dd5b232512532d078417674f42d60d30b398cf2dc48295b6eeff602e49 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -76,7 +76,7 @@ Claude / Codexは次をsubagent利用の明示許可として扱う。
 <!-- island -->
 
 - 編集は `.claude/worktrees/<name>` の linked worktree で行い、作成直後に `git rev-parse --show-toplevel` で対象を固定する。
-- 一時 directory は `/tmp/<repo名>-...` または既存の `dev-task-temp` を使い、作成 path を session の作業記録に残す。既存物の帰属は名前だけでは認定しない。
+- 一時 directory は `/tmp/<作業元repo>-<laneまたはsession短名>-<用途>.XXXXXX` を `mktemp -d` で作るか、既存の `dev-task-temp` を使う。作業元repo は担当司令塔の repo。作成 path を session の作業記録に残し、既存物の帰属は名前だけでは認定しない。test の一時領域は各 repo の共通 helper に従う（develop-meta は `~/Develop/develop-meta/docs/adr/0018-test-temp-helper-single-sot.md`）。
 - `CARGO_TARGET_DIR` は worktree の target か `dev-task-temp` に置き、`/tmp` は使わない。
 - 取り込みは `git merge --ff-only`。統合先は `~/Develop/develop-meta/config/projects.json` と repo の `.config/develop-tools.json` の `integrationBranch`（未指定は main）。develop がある repo は通常の取り込み・push を develop へ、main の更新は Release 時だけ（`~/Develop/develop-meta/docs/adr/0032-develop-branch-and-release-only-main.md`）。
 - owner 個人所有の private repo は検証済み worktree の ff merge・push・cleanup まで自走可。Miraius-LLC 所有・共同開発 repo は統合前に確認する。例外は CI 緑の Renovate patch / minor の automerge と agent-room の Formation Shipper 経由の出荷。major は owner が Dashboard で承認する（画面か `infra renovate approve` の Human Gate）。
