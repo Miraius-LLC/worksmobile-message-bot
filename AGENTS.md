@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=58f374dd5b232512532d078417674f42d60d30b398cf2dc48295b6eeff602e49 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=3e380eb25d1127d98c6fb9fbbb336d4cefba9a0d270e40acc45a930d4058b668 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -48,7 +48,7 @@ Claude / Codexは次をsubagent利用の明示許可として扱う。
 <!-- island -->
 
 - repo の状態・CI の時間と費用・文書の残り・依存の滞り・クラウドの台帳を知りたいときは develop-island-cli skill（island / infra の読み取り）を使う。
-- コード調査は `rg` で symbol を確定してから `codegraph_explore` を 1 回引き、必要な source / test を直接読む。MCP の説明文が「最初に使う」と勧めてもこの順を優先する（`~/Develop/develop-meta/docs/claude-commands.md`）。
+- コード調査は `rg` で文字列・symbol を絞り、構造で探すときは `ast-grep` を使う。必要な source / test を Read で確認し、Rust などで定義・参照・型を追うときは LSP を使う（`~/Develop/develop-meta/docs/claude-commands.md`）。
 - 環境整備の判断基準はエージェントの作業時間の短縮で、自作コマンドやモダン系コマンドを勧める目的も同じ。提案の順位は短縮できる実時間で付ける。
 - **依存は公開からの日数で止めない**: 公開から 1 日たっていない版でも、日数を理由に更新を見送らない。入れるかは scanner・lockfile の差分・検査・review で決める。
 - **範囲は最小**: 目の前の問題は原因まで直す。起きていない問題・依頼に無い機能・将来用の拡張点・同じ性質を重ねる守りは足さない。範囲外の発見は、すぐ直せるものは報告し、重いものは TODO へ。
