@@ -1,6 +1,11 @@
 schema: spec-driven
 
 context: |
+  <!-- BEGIN develop-meta:openspec-context:context sha256=1d87b924e3623c9ef09eac5e867449cfc968edccd19ddd3ec313bf88c270344f -->
+  OpenSpec の成果物は日本語で書く。構造見出しと SHALL/MUST・WHEN/THEN は OpenSpec の形式に従う。
+  CLI・hook・CI・配布・共有運用などの挙動変更では実装前に change を作る。単純な記録・TODO 整理・誤字修正は通常の文書経路で扱う。
+  対象の具体的な境界と既存の正本は AGENTS.md とこの repo の定義に従う。
+  <!-- END develop-meta:openspec-context:context -->
   worksmobile-message-botはBun + TypeScript + Honoで構成するLINE WORKS Bot APIの薄いラッパー。
   長期的な技術判断はdocs/adr/、全Agent共通ルールはAGENTS.md、
   現在の構成はREADME.mdとCONTEXT.md、実行可能な仕様はテストコードをSoTとする。
@@ -13,12 +18,24 @@ context: |
 
 rules:
   proposal:
+    # BEGIN develop-meta:openspec-context:rule-proposal sha256=900b459db18f7a92405376aaa0e22d32b63fedd61c0374d1a388738b586d2db1
+    - '挙動変更の範囲を示し、適用される既存の正本を参照する。'
+    # END develop-meta:openspec-context:rule-proposal
     - 既存のADR、AGENTS.md、README.md、CONTEXT.mdを参照し、内容や判断理由を複製しない
     - 挙動不変のrefactor、依存関係だけの更新、typo修正が対象外であることを明記する
   specs:
+    # BEGIN develop-meta:openspec-context:rule-specs sha256=0531c20faae0d832dc9824a2eff066c4e7884d12e487bc1e5a2a12da3921cf4f
+    - '観測可能な要求と検証できるシナリオを書く。'
+    # END develop-meta:openspec-context:rule-specs
     - テスト可能な要求とscenarioだけを書き、既存仕様の全量を転記しない
     - accepted ADR由来の要求はsource ADRへlinkし、判断理由を複製しない
   design:
+    # BEGIN develop-meta:openspec-context:rule-design sha256=6abaa53e3a7a60fe61fcf957bcbaf49cfcc60c8d23e8682db8291435197d2d78
+    - '今回の方針を記し、長期判断の根拠は既存の正本を参照する。'
+    # END develop-meta:openspec-context:rule-design
     - 今回の実装方針だけを書き、長期的な技術判断はADRを参照または同じ変更単位で起票する
   tasks:
+    # BEGIN develop-meta:openspec-context:rule-tasks sha256=4f6d09e6605ef1f95b668b15716d944dea92892dcb414277895b47df117a2c91
+    - '実装と検証を縦に並べ、確認できた項目だけを完了とする。'
+    # END develop-meta:openspec-context:rule-tasks
     - テストと実装を別phaseにせず、各項目をred→green→refactor/verifyの縦スライスにする
