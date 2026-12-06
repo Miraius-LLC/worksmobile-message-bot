@@ -7,35 +7,36 @@ type PackageJson = {
 }
 
 describe('OpenSpec repository contract', () => {
-  test('repository-localのOpenSpecをexact pinしtelemetry無効で実行する', async () => {
+  test('CI は配布宣言の exact 版を使い、開発機は共有 CLI を使う', async () => {
     const packageJson = (await file(
       new URL('../../package.json', import.meta.url),
     ).json()) as PackageJson
 
-    // exact pin (range 記号なし) であること自体が契約。版そのものは package.json が SoT
-    expect(packageJson.devDependencies?.['@fission-ai/openspec']).toMatch(/^\d+\.\d+\.\d+$/)
-    expect(packageJson.scripts?.spec).toBe('OPENSPEC_TELEMETRY=0 openspec')
+    expect(packageJson.devDependencies?.['@fission-ai/openspec']).toBeUndefined()
+    const pin = (await file(new URL('../../.config/openspec-ci.json', import.meta.url)).json()) as {
+      version?: string
+    }
+    expect(pin.version).toMatch(/^\d+\.\d+\.\d+$/)
+    expect(packageJson.scripts?.spec).toBe('./.config/openspec-ci')
     expect(packageJson.scripts?.['spec:validate']).toBe(
-      'OPENSPEC_TELEMETRY=0 openspec validate --all --strict --no-interactive',
+      './.config/openspec-ci validate --all --strict --no-interactive',
     )
   })
 
   test('OpenSpec projectはspec-driven schemaと段階導入境界を宣言する', async () => {
-    const [config, workflowSpec, packageJson] = await Promise.all([
+    const [config, workflowSpec] = await Promise.all([
       file(new URL('../../openspec/config.yaml', import.meta.url)).text(),
       file(
         new URL('../../openspec/specs/change-specification-workflow/spec.md', import.meta.url),
       ).text(),
-      file(new URL('../../package.json', import.meta.url)).json() as Promise<PackageJson>,
     ])
-    const openspecVersion = packageJson.devDependencies?.['@fission-ai/openspec']
 
     expect(config).toContain('schema: spec-driven')
     expect(config).toContain('一度限りのcurated baseline')
     expect(config).toContain('その後はdelta specだけを蓄積する')
     expect(workflowSpec).toContain('API contract')
     expect(workflowSpec).toContain('依存関係だけの更新')
-    expect(workflowSpec).toContain(`OpenSpec ${openspecVersion}`)
+    expect(workflowSpec).toContain('`.config/openspec-ci.json` の exact 版を bunx')
   })
 
   test('strict validationは全部入りCIに置き、pre-pushは版照合だけにする', async () => {

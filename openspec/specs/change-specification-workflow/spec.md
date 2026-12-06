@@ -57,14 +57,14 @@ OpenSpecのtasksは、テスト作成と実装を別phaseに分離せず、各�
 - **WHEN** taskがコードの挙動変更を含む
 - **THEN** 同じtask内で失敗するテストを先に確認し、最小実装で通し、refactorと関連検証まで完了する
 
-### Requirement: OpenSpecをrepository-localに検証する
+### Requirement: OpenSpec の共有版で検証する
 
-worksmobile-message-botはOpenSpec 2.2.0をexact devDependencyとして保持し、repository scriptからtelemetryを無効化してstrict validationを実行できなければならない（SHALL）。
+worksmobile-message-bot は開発機の共有 CLI と、develop-meta が配布する `.config/openspec-ci.json` の exact 版を bunx で取得する CI を使い、telemetry を無効化して strict validation を実行できなければならない（SHALL）。
 
 #### Scenario: 仕様を検証する
 
 - **WHEN** 開発者、pre-push hook、またはCIが`bun run spec:validate`を実行する
-- **THEN** repository-localのOpenSpec 2.2.0がtelemetry無効で全active changeとcurrent specをstrict validationする
+- **THEN** OpenSpec の共有版が telemetry 無効で全 active change と current spec を strict validation する
 
 ### Requirement: 導入後の仕様だけを段階的に蓄積する
 

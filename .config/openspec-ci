@@ -1,0 +1,15 @@
+#!/bin/sh
+# Distributed by develop-meta alongside openspec-ci.json.
+set -eu
+export OPENSPEC_TELEMETRY=0
+
+if [ "${OPENSPEC_CI:-0}" = 1 ] || [ "${GITHUB_ACTIONS:-false}" = true ]; then
+    config="$(dirname -- "$0")/openspec-ci.json"
+    if ! version=$(jq -ers 'if length == 1 then .[0].version | strings | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$")) else empty end' "$config"); then
+        printf '%s\n' 'openspec_ci_pin_invalid: develop-meta の OpenSpec CI 版宣言を確認してください。' >&2
+        exit 2
+    fi
+    exec bunx --bun "@fission-ai/openspec@$version" "$@"
+fi
+
+exec openspec "$@"

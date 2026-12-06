@@ -27,8 +27,8 @@
     "check": "bun run spec:validate && bun run typecheck && bun run lint && bun run test",
     "lint": "bunx biome check ./src ./tests ./scripts",
     "format": "bunx biome check --write ./src ./tests ./scripts",
-    "spec": "OPENSPEC_TELEMETRY=0 openspec",
-    "spec:validate": "OPENSPEC_TELEMETRY=0 openspec validate --all --strict --no-interactive",
+    "spec": "./.config/openspec-ci",
+    "spec:validate": "./.config/openspec-ci validate --all --strict --no-interactive",
     "docker:build": "docker build -f .config/Dockerfile -t worksmobile-message-bot .",
     "docker:run": "docker run -p 8080:8080 --env-file=.env worksmobile-message-bot",
     "lefthook:install": "lefthook install",
@@ -44,7 +44,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "@fission-ai/openspec": "2.2.0",
     "@socketsecurity/bun-security-scanner": "^1.1.3",
     "bun-types": "^1.4.5",
     "lefthook": "^2.2.4",

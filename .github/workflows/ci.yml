@@ -68,6 +68,8 @@ jobs:
         run: ./scripts/ci-install.sh --frozen-lockfile
 
       - name: Validate OpenSpec
+        env:
+          OPENSPEC_CI: '1'
         run: bun run spec:validate
 
       - name: TypeScript type check
