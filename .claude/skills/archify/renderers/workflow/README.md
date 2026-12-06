@@ -4,7 +4,7 @@ Render `diagram_type: "workflow"` JSON files into the standard Archify HTML
 template.
 
 ```bash
-node archify/renderers/workflow/render-workflow.mjs input.workflow.json output.html
+bun archify/renderers/workflow/render-workflow.mjs input.workflow.json output.html
 ```
 
 The renderer validates input against `archify/schemas/workflow.schema.json`
@@ -16,7 +16,7 @@ or falls back to `workflow.html` in the current working directory.
 After rendering, run the artifact checker:
 
 ```bash
-node archify/scripts/check-render-output.mjs output.html
+bun archify/scripts/check-render-output.mjs output.html
 ```
 
 It catches final-SVG issues that are easiest to see in a browser: non-finite

@@ -75,7 +75,7 @@ express cleanly here: duplicate view IDs, duplicate focus IDs, focus IDs that do
 not exist in the diagram's semantic collection, and duplicate authored
 relationship IDs within the mode's relationship collection.
 
-`npm test` runs the generator in check mode and fails when the committed
+`bun run test` runs the generator in check mode and fails when the committed
 validators drift from their schemas.
 
 ## Error format

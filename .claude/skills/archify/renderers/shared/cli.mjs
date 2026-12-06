@@ -20,7 +20,7 @@ export function resolveOutputPath(diagramType, diagram, requestedOutput) {
   return outputPath;
 }
 
-// Common CLI head: node render-<type>.mjs [input.json] [output.html]
+// Common CLI head: bun render-<type>.mjs [input.json] [output.html]
 export function loadDiagram({ rendererDir, diagramType, defaultExample, argv = process.argv }) {
   const skillRoot = path.resolve(rendererDir, '../..');
   const inputPath = path.resolve(argv[2] || path.join(skillRoot, 'examples', defaultExample));

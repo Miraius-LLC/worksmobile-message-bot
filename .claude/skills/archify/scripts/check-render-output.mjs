@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import { collectAmbiguousCorridors, collectBorderRuns, collectLabelRouteClearanc
 const input = process.argv[2];
 
 if (!input || input === '-h' || input === '--help') {
-  console.error('Usage: node scripts/check-render-output.mjs <diagram.html>');
+  console.error('Usage: bun scripts/check-render-output.mjs <diagram.html>');
   process.exit(input ? 0 : 2);
 }
 

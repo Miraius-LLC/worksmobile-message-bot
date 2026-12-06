@@ -18,14 +18,16 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=3e380eb25d1127d98c6fb9fbbb336d4cefba9a0d270e40acc45a930d4058b668 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=e332b2354f2bc5aa9e1d3910ac8c0a7eb20220387ae593422996e1d35e32b7de -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
 - Develop の共通規約は `~/Develop/develop-meta/AGENTS.md`、人物・禁止・承認・commit は `~/.agents/AGENTS.md`。より具体的な repo 固有規約を優先する。
 - **開発・commit・push は宣言した開発機（`~/Develop/develop-meta/config/developer-hosts.json`。無ければ主機だけ）で行う。Develop 全体の配布と定期実行は単一の主機（初期値 `dev`）だけが行う。** 開発機でない機の repo は `git pull --ff-only` で追従する。主機の切替は別承認の上、`~/Develop/develop-meta/docs/adr/0035-declared-single-primary-host.md` に従う。開発機の扱いは `~/Develop/develop-meta/docs/adr/0039-developer-hosts-separate-from-primary.md`。
 - 用語は repo の `CONTEXT.md`、決定は `docs/adr/`、残る作業・判断・運用 gate は root `TODO.md`、完了成果は root `CHANGELOG.md` / git log に記録し、参照する。
+- CLI・hook・CI・配布・共有運用などの挙動を変えるときは実装前に OpenSpec change を置き、対象 repo の `openspec/config.yaml` の文脈と適用範囲を確認する。
 - docs の探索・フォルダ作成前に `~/Develop/develop-meta/docs/reference/docs-folders.md` の一覧に従う。
+- **handoff は Develop 共通の決まりで `~/Develop/.handoffs/<repo>/<YYYY-MM-DD-HHMM>_<誰の・何の>_handoff.md` だけに書く。** `/tmp` や `.agent-room/<repo>/handoffs/` へ書かず、見つけたら移す。
 - **TODO は畳めるものを早く畳み、将来のものは着手時期・条件を添えて残す。** 滞留は新しいものを作る意欲を削ぐ。TODO は完了を進め、owner の依頼と長期の展望を残す一覧。空いた窓には、設計不要でエージェントだけで一手で閉じられるものを先に配る。次に owner の実体験と利用者に近いもの（バグ・使い勝手・利益）を進める。owner が会話・文章で明示した項目は完了まで残す。未実施で外せるのは owner がやめると言ったときだけ。決定・依頼・完了条件の文を残し、圧縮で移すのは経緯だけ。長期停滞を理由に閉じず、完了条件を事実で確かめて閉じる。
 
 ### 2.1 Subagent の使い分け
@@ -55,6 +57,8 @@ Claude / Codexは次をsubagent利用の明示許可として扱う。
 - **美しく作る**: 実装の美しさを美学にする。小さな道具ごとに性能（レイテンシー）・堅牢性・独立性・保守性を揃え、ぶつかったら性能を取る。データ・権限・本番・配布を守る検査は、速さのために外さない。性能は変える前と後の実測で示す。失敗は理由の code と次の一手を返し、子の理由を上へ渡す。事実は正本 1 か所に置き、model 名・repo 名・branch 名・path・閾値は分岐やリテラルに埋めず設定から引く。写しは正本から生成する。同じ責務で一緒に変わる処理は共通の関数へ寄せ、内部の状態や手順は呼出側へ漏らさない。名前は repo の `CONTEXT.md` の正規語を使う。美しくできる refactoring は見えた時に指示した側へ提案し、今回の変更に混ぜるのは承認の後。道具の実装・review 前に `~/Develop/develop-meta/docs/develop-tool-design.md`（測り方と例）を読む。
 - **検証は壊れた時の被害で決める**: データ・権限・本番・配布に関わる判定はテストで証明し、壊して落ちることを確かめる（L70）。既存テストで証明済みなら足さない。文言や表示だけの変更にテストを足さない。網羅のためのマトリクスは作らない。
 - **review は根拠で判定する**: blocker は (a) 今回の範囲の誤動作を再現手順かコード・仕様で示せるもの、(b) 本節「美しく作る」に反する箇所を `file:line` で示せるもの。reviewer がどちらも示せない指摘は理由を記録して閉じる。再 review は修正箇所と影響範囲に絞り、解決済みの論点は新しい根拠が無ければ再開しない。blocker かどうかの判定が割れたら owner に判断を渡す。
+
+- TS・JS の lint と整形は repo の宣言に従い、Biome または段階導入中の Oxlint・Oxfmt を使う。比較段階では現在の必須検査を保つ。CSS は Biome で検査する。
 
 ### 3.2 秘密の引き方
 <!-- island -->
@@ -89,5 +93,5 @@ Claude / Codexは次をsubagent利用の明示許可として扱う。
 
 - 外部へのreview・調査の依頼は対象repoのcwdから `agent-room delegate` を使う。本文に `repo:<project>`、対象、観点、read-only/work境界を書く。
 - reviewの量は変更のリスクに比例させる（§3.1）。後戻りしにくい判断は owner が決める。
-- 完走時は検証 → review 採否 → docs/TODO/CHANGELOG → commit → §5.1 の統合先へff-only → push → CI/deploy/remote equality → cleanup まで閉じ、未回収 review・未監視 CI・未 push・残 worktree を残さない。詳細は `shimekukuri` skill。
+- 完走は `shimekukuri` skill の入口から進め、未回収 review・未監視 CI・未 push・残 worktree を残さない。
 <!-- END develop-tools:AGENTS.md -->

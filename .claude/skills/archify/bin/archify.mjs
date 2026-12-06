@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -42,7 +42,7 @@ function rendererPath(type) {
   return path.join(skillRoot, 'renderers', type, `render-${type}.mjs`);
 }
 
-function runNode(args, options = {}) {
+function runRuntime(args, options = {}) {
   return spawnSync(process.execPath, args, {
     cwd: options.cwd || process.cwd(),
     encoding: 'utf8',
@@ -82,7 +82,7 @@ function commandRender(args) {
   const { rest, quality } = extractQualityArgs(args);
   const [type, input, output] = rest;
   if (!type || !input) fail(usage());
-  const result = runNode([rendererPath(type), input, ...(output ? [output] : [])], {
+  const result = runRuntime([rendererPath(type), input, ...(output ? [output] : [])], {
     env: quality ? { ARCHIFY_QUALITY_PROFILE: quality } : undefined,
   });
   if (result.status !== 0) exitFrom(result);
@@ -176,7 +176,7 @@ async function commandDeliver(args) {
   const candidatePath = path.join(stagingDirectory, path.basename(outputPath));
 
   try {
-    const render = runNode([renderer, inputPath, candidatePath], {
+    const render = runRuntime([renderer, inputPath, candidatePath], {
       stdio: 'pipe',
       env: qualityArgs.quality ? { ARCHIFY_QUALITY_PROFILE: qualityArgs.quality } : undefined,
     });
@@ -195,7 +195,7 @@ async function commandDeliver(args) {
       return;
     }
 
-    const check = runNode([path.join(skillRoot, 'scripts/check-render-output.mjs'), candidatePath], {
+    const check = runRuntime([path.join(skillRoot, 'scripts/check-render-output.mjs'), candidatePath], {
       stdio: 'pipe',
     });
     if (check.status !== 0) {
@@ -349,21 +349,21 @@ async function commandPreview(args) {
 function commandCheck(args) {
   const [html] = args;
   if (!html) fail(usage());
-  const result = runNode([path.join(skillRoot, 'scripts/check-render-output.mjs'), html]);
+  const result = runRuntime([path.join(skillRoot, 'scripts/check-render-output.mjs'), html]);
   if (result.status !== 0) exitFrom(result);
 }
 
 function commandExamples() {
-  const result = runNode([path.join(skillRoot, 'scripts/render-examples.mjs')], { cwd: skillRoot });
+  const result = runRuntime([path.join(skillRoot, 'scripts/render-examples.mjs')], { cwd: skillRoot });
   if (result.status !== 0) exitFrom(result);
 }
 
 async function commandDoctor() {
   const checks = [];
-  const nodeMajor = Number.parseInt(process.versions.node.split('.')[0], 10);
+  const bunVersion = process.versions.bun;
   checks.push({
-    label: `Node.js v${process.versions.node} (requires >=18)`,
-    ok: nodeMajor >= 18,
+    label: bunVersion ? `Bun v${bunVersion}` : 'Bun runtime',
+    ok: Boolean(bunVersion),
     missing: 0,
     failureLabel: 'unsupported',
   });
@@ -442,16 +442,16 @@ async function commandDoctor() {
     console.log(`[${check.ok ? 'ok' : (check.failureLabel || 'missing')}] ${check.label}`);
   }
 
-  const nodeFailed = checks[0].ok ? 0 : 1;
+  const bunFailed = checks[0].ok ? 0 : 1;
   const missingFiles = checks.reduce((count, check) => count + check.missing, 0);
   const invalidRuntime = checks.reduce((count, check) => count + (check.invalid || 0), 0);
-  if (nodeFailed === 0 && missingFiles === 0 && invalidRuntime === 0) {
+  if (bunFailed === 0 && missingFiles === 0 && invalidRuntime === 0) {
     console.log('\nArchify is ready.');
     return;
   }
 
   const problems = [];
-  if (nodeFailed) problems.push('Node.js 18 or newer is required');
+  if (bunFailed) problems.push('Run Archify with Bun');
   if (missingFiles) problems.push(`${missingFiles} required file${missingFiles === 1 ? '' : 's'} missing`);
   if (invalidRuntime) problems.push(`${invalidRuntime} runtime check${invalidRuntime === 1 ? '' : 's'} failed`);
   console.error(`\nArchify is not ready: ${problems.join('; ')}.`);
@@ -524,7 +524,7 @@ function commandDemo(args) {
     fail(`Could not create demo directory "${outputDirectory}": ${error.message}`, 1);
   }
 
-  const result = runNode([rendererPath('architecture'), input, output]);
+  const result = runRuntime([rendererPath('architecture'), input, output]);
   if (result.status !== 0) exitFrom(result);
 
   console.log(`\nDemo ready: ${output}`);
@@ -547,7 +547,7 @@ function commandValidate(args) {
     if (type !== 'architecture') {
       fail('--layout-json is currently supported for architecture diagrams only.');
     }
-    const result = runNode([renderer, input, '/dev/null', '--layout-json'], {
+    const result = runRuntime([renderer, input, '/dev/null', '--layout-json'], {
       stdio: 'pipe',
       env: quality ? { ARCHIFY_QUALITY_PROFILE: quality } : undefined,
     });
@@ -565,7 +565,7 @@ function commandValidate(args) {
   let exitCode = 0;
 
   try {
-    const render = runNode([renderer, input, out], {
+    const render = runRuntime([renderer, input, out], {
       stdio: 'pipe',
       env: quality ? { ARCHIFY_QUALITY_PROFILE: quality } : undefined,
     });
@@ -574,7 +574,7 @@ function commandValidate(args) {
       if (render.stdout) process.stdout.write(render.stdout);
       exitCode = render.status ?? 1;
     } else {
-      const check = runNode([path.join(skillRoot, 'scripts/check-render-output.mjs'), out], { stdio: 'pipe' });
+      const check = runRuntime([path.join(skillRoot, 'scripts/check-render-output.mjs'), out], { stdio: 'pipe' });
       if (check.status !== 0) {
         if (check.stdout) process.stdout.write(check.stdout);
         if (check.stderr) process.stderr.write(check.stderr);
