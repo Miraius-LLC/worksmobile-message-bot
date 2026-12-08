@@ -95,16 +95,16 @@ jobs:
           "$oxfmt" --version
 
           "$biome" lint --reporter=json --max-diagnostics=none src tests scripts > biome-lint.json
-          jq '{summary, diagnostics: [.diagnostics[] | {rule: .category, path: .location.path}]}' biome-lint.json
+          jq '{summary, diagnostics: [.diagnostics[] | {rule: .category, severity, path: .location.path}]}' biome-lint.json
           rc=0
           "$oxlint" -c "$GITHUB_WORKSPACE/.config/oxc/oxlintrc.json" --format=json src tests scripts > oxlint.json || rc=$?
           test "$rc" -le 1
-          jq '{number_of_files, diagnostics: [.diagnostics[] | {rule: .code, path: .filename, line: .labels[0].span.line}]}' oxlint.json
+          jq '{number_of_files, diagnostics: [.diagnostics[] | {rule: .code, severity, path: .filename, line: .labels[0].span.line}]}' oxlint.json
 
           rc=0
           "$biome" format --reporter=json --max-diagnostics=none src tests scripts > biome-format.json || rc=$?
           test "$rc" -le 1
-          jq '{summary, diagnostics: [.diagnostics[] | {rule: .category, path: .location.path}]}' biome-format.json
+          jq '{summary, diagnostics: [.diagnostics[] | {rule: .category, severity, path: .location.path}]}' biome-format.json
 
           rc=0
           "$oxfmt" -c "$GITHUB_WORKSPACE/.config/oxc/oxfmtrc.json" --list-different '{src,tests,scripts}/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}' > oxfmt.txt || rc=$?

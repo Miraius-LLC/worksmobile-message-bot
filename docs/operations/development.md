@@ -6,7 +6,7 @@
 |---|---|
 | 開発サーバ起動 (ホットリロード) | `bun run dev` |
 | 型チェック | `bun run typecheck`（内蔵 `bun --check`） |
-| 出荷前の全検査 (CIと同じ spec検証・型・Biome・テスト) | `bun run check` |
+| 出荷前の全検査 (CIと同じ spec検証・型・lint・整形・テスト) | `bun run check` |
 | Lint / format (auto-fix) | `bun run format` |
 | 本番ビルド (`build/index.js` を出力) | `bun run build` |
 | 本番ビルドを起動 | `bun run start` |
