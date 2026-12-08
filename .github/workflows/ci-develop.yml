@@ -1,4 +1,4 @@
-# <!-- BEGIN develop-tools:ci-develop:standard v1 sha256=e690efa62f592d63dcd174992d3474f0b98043c87115d65bf8176e66419edf05 -->
+# <!-- BEGIN develop-tools:ci-develop:standard v1 sha256=0221edde129c899c6dbd56ceeb75850075416ec6ba92155dc43ae4ec650a7a20 -->
 name: CI (develop)
 
 # develop の push と PR で走らせる軽い CI の標準の区画。develop-sync が .config/develop-tools.json の ci 宣言から作る。
@@ -66,7 +66,7 @@ jobs:
           gitleaks git . --redact --no-banner "$@" --log-opts=--all
       # 公開版の形: .config/develop-tools.json の版で固定した道具を入れ、変わった文書を見る。
       - name: Install develop tools
-        uses: fujimogn/develop-tools-action@f2ec0193a6e9c880e3a0823f48538fa694a8e5dd # v0.3.7
+        uses: fujimogn/develop-tools-action@7ce51359bd9e1d0aada850bf83836bf35f2f0608 # v0.3.8
       - name: Check tracked documentation
         if: github.event_name == 'push'
         run: develop-docs-check --tracked

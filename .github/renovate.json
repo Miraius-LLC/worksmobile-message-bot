@@ -42,7 +42,8 @@
       ],
       "matchFileNames": [
         ".github/workflows/develop-tools.yml",
-        ".github/workflows/ci-develop.yml"
+        ".github/workflows/ci-develop.yml",
+        ".github/workflows/release-publish.yml"
       ],
       "enabled": false
     }
