@@ -75,43 +75,6 @@ jobs:
       - name: TypeScript type check
         run: bun run typecheck
 
-      # Remove this comparison step before integration.
-      - name: Compare Biome and Oxc on the same revision
-        if: github.ref == 'refs/heads/worktree-p4t36-wmb-oxc'
-        shell: bash
-        env:
-          BASE_SHA: c24bd2aaab35dbf9dd845bae39fb5e41e0c59627
-        run: |
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          baseline=$(mktemp -d)
-          git archive "$BASE_SHA" biome.jsonc src tests scripts | tar -x -C "$baseline"
-          cd "$baseline"
-
-          biome="$GITHUB_WORKSPACE/node_modules/.bin/biome"
-          oxlint="$GITHUB_WORKSPACE/node_modules/.bin/oxlint"
-          oxfmt="$GITHUB_WORKSPACE/node_modules/.bin/oxfmt"
-          "$biome" --version
-          "$oxlint" --version
-          "$oxfmt" --version
-
-          "$biome" lint --reporter=json --max-diagnostics=none src tests scripts > biome-lint.json
-          jq '{summary, diagnostics: [.diagnostics[] | {rule: .category, severity, path: .location.path}]}' biome-lint.json
-          rc=0
-          "$oxlint" -c "$GITHUB_WORKSPACE/.config/oxc/oxlintrc.json" --format=json src tests scripts > oxlint.json || rc=$?
-          test "$rc" -le 1
-          jq '{number_of_files, diagnostics: [.diagnostics[] | {rule: .code, severity, path: .filename, line: .labels[0].span.line}]}' oxlint.json
-
-          rc=0
-          "$biome" format --reporter=json --max-diagnostics=none src tests scripts > biome-format.json || rc=$?
-          test "$rc" -le 1
-          jq '{summary, diagnostics: [.diagnostics[] | {rule: .category, severity, path: .location.path}]}' biome-format.json
-
-          rc=0
-          "$oxfmt" -c "$GITHUB_WORKSPACE/.config/oxc/oxfmtrc.json" --list-different '{src,tests,scripts}/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}' > oxfmt.txt || rc=$?
-          test "$rc" -le 1
-          printf 'Oxfmt formatting differences (%s files):\n' "$(wc -l < oxfmt.txt)"
-          cat oxfmt.txt
-
       - name: Lint and format check
         run: bun run lint
 
