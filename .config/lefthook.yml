@@ -69,8 +69,12 @@ pre-commit:
       run: gitleaks protect --staged --no-banner --redact --config .config/gitleaks.toml
     # staged のファイルだけを検査・整形する (501 と同じ)。ディレクトリ全体へ --write をかけると
     # 毎回全体を走査するうえ、別作業の未 staged の変更まで書き換えて stage_fixed で commit に入りうる。
+    oxc:
+      glob: "{src,tests,scripts}/**/*.{ts,tsx,js,jsx,mjs,cjs,mts,cts}"
+      run: scripts/with-dev-env bun run oxlint {staged_files} && scripts/with-dev-env bun run oxfmt --write {staged_files}
+      stage_fixed: true
     biome:
-      glob: "{src,tests,scripts}/**/*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc}"
+      glob: "{src,tests,scripts}/**/*.{css,json,jsonc}"
       run: scripts/with-dev-env bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
     typescript:

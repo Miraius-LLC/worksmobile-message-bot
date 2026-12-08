@@ -126,13 +126,13 @@ describe('CI workflow', () => {
     expect(resolveStep?.run).toContain('exit 1')
   })
 
-  test('Biome gateはtests/configのconfig contract testsも検査する', async () => {
+  test('lint gate はtests/configのconfig contract testsも検査する', async () => {
     const source = await file(new URL('../../.github/workflows/ci.yml', import.meta.url)).text()
     const workflow = YAML.parse(source) as WorkflowConfig
     const packageJson = await file(new URL('../../package.json', import.meta.url)).json()
-    const biomeStep = workflow.jobs?.check?.steps?.find(step => step.run === 'bun run lint')
+    const lintStep = workflow.jobs?.check?.steps?.find(step => step.run === 'bun run lint')
 
-    expect(biomeStep).toBeDefined()
+    expect(lintStep).toBeDefined()
     expect(packageJson.scripts.lint).toContain('./tests')
   })
 })

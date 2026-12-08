@@ -106,7 +106,7 @@ describe('GET /menus/rich (一覧)', () => {
     )
     const res = await app.request('/menus/rich', { headers: { Authorization: BASIC_AUTH } })
     expect(res.status).toBe(200)
-    const body = (await res.json()) as { richmenus: Array<{ richmenuId: string }> }
+    const body = (await res.json()) as { richmenus: { richmenuId: string }[] }
     expect(body.richmenus).toHaveLength(1)
     expect(body.richmenus[0]?.richmenuId).toBe('rm-001')
   })
@@ -132,7 +132,7 @@ describe('GET /menus/rich (一覧)', () => {
     })
     expect(res.status).toBe(200)
     const body = (await res.json()) as {
-      richmenus: Array<{ richmenuId: string }>
+      richmenus: { richmenuId: string }[]
       responseMetaData?: { nextCursor?: string }
     }
     expect(body.richmenus).toHaveLength(1)

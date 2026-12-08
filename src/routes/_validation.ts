@@ -4,7 +4,7 @@ type ValidationResult =
   | { success: true }
   | {
       success: false
-      error: { issues: Array<{ message: string }> }
+      error: { issues: { message: string }[] }
     }
 
 /** 一覧 query の検証失敗を共通の 400 JSON に変換する。 */

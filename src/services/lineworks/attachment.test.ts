@@ -13,7 +13,7 @@ afterEach(() => {
 describe('services/lineworks/attachment', () => {
   describe('uploadAttachment', () => {
     test('2 段階リクエスト (発行 → multipart) を順に投げて fileId を返す', async () => {
-      const calls: Array<{ url: string | URL; init?: RequestInit }> = []
+      const calls: { url: string | URL; init?: RequestInit }[] = []
       const fetchSpy = mock(async (url: string | URL, init?: RequestInit) => {
         calls.push({ url, init })
         if (calls.length === 1) {
@@ -46,7 +46,7 @@ describe('services/lineworks/attachment', () => {
     })
 
     test('multipart のフィールドは resourceName + file の 2 つで filename が乗る', async () => {
-      const calls: Array<{ url: string | URL; init?: RequestInit }> = []
+      const calls: { url: string | URL; init?: RequestInit }[] = []
       globalThis.fetch = mock(async (url: string | URL, init?: RequestInit) => {
         calls.push({ url, init })
         if (calls.length === 1) {

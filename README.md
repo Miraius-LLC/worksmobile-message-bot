@@ -61,7 +61,7 @@ Cloud Run の再開手順は[デプロイ手順](./docs/operations/deploy-cloud-
 - **言語**: TypeScript (ESM, strict)
 - **HTTP フレームワーク**: [Hono](https://hono.dev/)（Workers と Cloud Run で共通 app を実行）
 - **検証**: [Zod](https://zod.dev/) + [@hono/zod-validator](https://github.com/honojs/middleware/tree/main/packages/zod-validator)
-- **Linter / Formatter**: [Biome](https://biomejs.dev/) 2.x
+- **Linter / Formatter**: TS/JS は Oxlint・Oxfmt、CSS・JSON は [Biome](https://biomejs.dev/) 2.x
 - **Logger**: [pino](https://github.com/pinojs/pino) (+ pino-pretty in dev) — Workers logs / Cloud Run時のCloud Logging severity・trace連携
 - **pre-commit**: [lefthook](https://github.com/evilmartians/lefthook)
 - **CI**: GitHub Actions（develop / PR は lint・型検査・`test:fast`、main は OpenSpec・全テスト・Wrangler dry-run を含む全部入り）

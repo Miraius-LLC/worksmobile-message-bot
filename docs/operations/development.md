@@ -7,7 +7,7 @@
 | 開発サーバ起動 (ホットリロード) | `bun run dev` |
 | 型チェック | `bun run typecheck`（内蔵 `bun --check`） |
 | 出荷前の全検査 (CIと同じ spec検証・型・Biome・テスト) | `bun run check` |
-| Lint / format (auto-fix) | `bunx biome check --write ./src ./tests ./scripts` |
+| Lint / format (auto-fix) | `bun run format` |
 | 本番ビルド (`build/index.js` を出力) | `bun run build` |
 | 本番ビルドを起動 | `bun run start` |
 | Docker イメージビルド | `bun run docker:build` |
@@ -16,7 +16,7 @@
 | 1Password 参照の疎通確認 | `bun run secrets:check` |
 | OpenSpec 操作 / strict 検証 | `bun run spec -- <command>` / `bun run spec:validate` |
 
-`pre-commit` で biome auto-fix と `bun run typecheck` が走るため、手動で先回り実行する必要は無い。
+`pre-commit` で Oxc と Biome の staged 検査・整形 と `bun run typecheck` が走るため、手動で先回り実行する必要は無い。
 
 ## 変更の取り込み
 

@@ -90,7 +90,7 @@ describe('GET /bots (一覧)', () => {
     )
     const res = await app.request('/bots', { headers: { Authorization: BASIC_AUTH } })
     expect(res.status).toBe(200)
-    const body = (await res.json()) as { bots: Array<{ botId: string }> }
+    const body = (await res.json()) as { bots: { botId: string }[] }
     expect(body.bots[0]?.botId).toBe('b-001')
   })
 
@@ -115,7 +115,7 @@ describe('GET /bots (一覧)', () => {
     })
     expect(res.status).toBe(200)
     const body = (await res.json()) as {
-      bots: Array<{ botId: string }>
+      bots: { botId: string }[]
       responseMetaData?: { nextCursor?: string }
     }
     expect(body.bots[0]?.botId).toBe('b-001')

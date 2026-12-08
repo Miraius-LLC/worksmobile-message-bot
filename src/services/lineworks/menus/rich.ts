@@ -106,7 +106,7 @@ export type CreateRichMenuResult = { richmenuId: string }
 export type RichMenu = RichMenuCreate & {
   richmenuId: string
   fileId?: string
-  i18nFileIds?: Array<{ language: string; fileId: string }>
+  i18nFileIds?: { language: string; fileId: string }[]
 }
 
 /** コンテンツアップロード時に適用する画像の制約 (画像登録 endpoint では強制しない) */

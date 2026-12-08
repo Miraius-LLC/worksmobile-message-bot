@@ -144,7 +144,7 @@ describe('utils/logger-impl: production レベルフィルタ', () => {
 
 describe('utils/logger-impl: withDuration', () => {
   test('成功時は duration を付けて log を呼ぶ', async () => {
-    const calls: Array<{ message: string; option: Record<string, unknown> }> = []
+    const calls: { message: string; option: Record<string, unknown> }[] = []
     const result = await withDuration(
       async () => 'ok',
       (message, option) => {
