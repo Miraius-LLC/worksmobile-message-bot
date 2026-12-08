@@ -33,6 +33,8 @@ Look for the originating spec, in this order:
 
 ### 3. Identify the standards sources
 
+設計と出荷の review は誤動作と 4 点を見る。4 点の中身は `~/Develop/develop-meta/docs/agents/develop-common-rules.md` の「美しく作る」を読む。
+
 Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
