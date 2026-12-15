@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=d06dad6e38c584d04a06ffe23a645c7ece72ebd4e9111965d1741d0101bc78a7 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=4065c10c683badabb35c2f8b1a75cdf2ce29ec86cbea60fc003ed2cc109a415e -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -27,18 +27,12 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - 用語は CONTEXT.md、決定は ADR、残件は TODO、完了は CHANGELOG / git log。TODO は実物で閉じ、依頼・決定・完了条件を残す。
 - OpenSpec は、他の repo や外の利用者から見える契約を変えるときだけ置く。守りを外す変更と、使われていないコードの削除には要らない。docs 探索・作成前に `~/Develop/develop-meta/docs/reference/docs-folders.md`。
 - **handoff は `~/Develop/.handoffs/<repo>/<YYYY-MM-DD-HHMM>_<誰の・何の>_handoff.md` のみに置く。** `/tmp`・`.agent-room/<repo>/handoffs/` の旧記録は移す。
-- 開発機・TODO・調査・実装・検証・review・Git・配布・秘密の前に `~/Develop/develop-meta/docs/agents/develop-common-rules.md` の該当節を読む。
+- 作業の前に `~/Develop/develop-meta/docs/agents/develop-common-rules.md` の該当節を読む。
 
 ### 2.1 Subagent の使い分け
 <!-- island -->
 
-Claude / Codex の明示許可。
-
-- **使う**: 新機能、原因未確定のバグ、複数ファイル、DB・権限・外部API・状態管理・UI、設計判断、複数観点レビュー。
-- **省略可**: typo、1ファイル数行、単純な設定値変更、または owner が不要と明示した場合。
-- **分担**: 委任は狭い単位にし、親agentが統合判断と最終diffを担う。
-
-委任・agent-room・TGLは `~/Develop/develop-meta/docs/collaboration.md` を該当時に読む。
+- Claude / Codex は、新機能・原因未確定のバグ・複数ファイル・DB・権限・外部API・状態管理・UI・設計判断・複数観点レビューで subagent を使ってよい。typo・1ファイル数行・設定値だけ、または owner が不要と言えば省く。委任は狭く切り、統合判断と最終diffは親が持つ。委任・agent-room・TGLは `~/Develop/develop-meta/docs/collaboration.md`。
 
 ### hook / headless
 <!-- island -->
@@ -52,6 +46,7 @@ Claude / Codex の明示許可。
 - 範囲内で原因を直す。範囲外の refactoring は承認後。依存は日数で止めず検査・review で判断。
 - 責務の骨格（module・package・domain）は、5 年使える土台として設計し、遠回りしても今後の汎用に効く形に踏み固める。要らなくなった実装は断捨離して消し、削除は実装と同じ価値の仕事として扱う。どちらも中身は詳細の「美しく作る」。
 - 道具の実装・review 前に `~/Develop/develop-meta/docs/develop-tool-design.md`。正本1か所、性能は前後実測、安全の検査を維持。
+- 道具・script は sh・TS（Bun）・Rust で書く（develop-meta ADR-0040 §6）。他の言語（とくに全機で runtime を保証しない Python）は、用途と目的が絞られ理由がある時（連携先の言語に合わせる等）と外来 skill の同梱物に限る。
 - データ・権限・本番・配布の判定は壊してテストで落とす。既存で証明済み・文言や表示のみなら試験追加不要。
 - review の blocker は範囲内の誤動作（再現・コード・仕様）か、詳細の「美しく作る」違反（`file:line`）。他は理由付きで閉じる。再 review は修正と影響範囲、解決済みは新根拠がある時だけ。判定が割れたら owner へ。
 - lint・整形は repo の宣言に従う。CSS は Biome。
