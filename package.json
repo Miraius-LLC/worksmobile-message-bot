@@ -17,8 +17,8 @@
   "module": "src/index.ts",
   "scripts": {
     "fmt": "bun run oxfmt --write '{src,tests,scripts}/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}' && biome format --write .",
-    "secrets:inject": "$HOME/Develop/develop-meta/bin/develop-secrets --declaration .config/develop-secrets.jsonc --repo-root .",
-    "secrets:check": "$HOME/Develop/develop-meta/bin/develop-secrets --declaration .config/develop-secrets.jsonc --repo-root . --check",
+    "secrets:inject": ".config/develop-tools/resolve ci develop-secrets --declaration .config/develop-secrets.jsonc --repo-root .",
+    "secrets:check": ".config/develop-tools/resolve ci develop-secrets --declaration .config/develop-secrets.jsonc --repo-root . --check",
     "dev": "bun run --hot ./src/index.ts",
     "start": "bun run ./build/index.js",
     "build": "bun build ./src/index.ts --outdir=./build --target=bun --minify",
