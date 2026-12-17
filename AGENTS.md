@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=eb377389e80d67565f9b4a839c7b3284014e26a1d7982fe16b85f08e2783c865 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=69eb11ceefff56d7101412c2ffc5a0b9ad0568c0240bd3f0d5b172472dd76946 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -81,7 +81,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 ### 4.1 配布物を直接直さない
 <!-- island -->
 
-- 子 repo の配布物を直す前に `~/Develop/develop-meta/docs/develop-operations.md` の「子 repo の配布物と宣言」を読み、配布元を直す。
+- 子 repo の配布物を直す前に `~/Develop/develop-meta/docs/operations/child-repos.md` の「子 repo の配布物と宣言」を読み、配布元を直す。
 
 ### 5.1 Git と worktree
 <!-- island -->
