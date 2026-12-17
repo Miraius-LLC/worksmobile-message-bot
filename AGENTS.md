@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=11fe147c49cad388e41187f01b3ccc1915572d4b771512d6c5d1432c4e6aef9a -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=eb377389e80d67565f9b4a839c7b3284014e26a1d7982fe16b85f08e2783c865 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -26,13 +26,13 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - 開発・commit・push は `~/Develop/develop-meta/config/developer-hosts.json` の開発機（未宣言なら主機）。全 repo への配布・定期実行は主機のみ。切替は別承認、他機は `git pull --ff-only`。
 - 用語は CONTEXT.md、決定は ADR、残件は TODO、完了は CHANGELOG / git log。TODO は実物で閉じ、依頼・決定・完了条件を残す。
 - OpenSpec は、他の repo や外の利用者から見える契約を変えるときだけ置く。守りを外す変更と、使われていないコードの削除には要らない。docs 探索・作成前に `~/Develop/develop-meta/docs/reference/docs-folders.md`。
-- **handoff は `~/Develop/.handoffs/<repo>/<YYYY-MM-DD-HHMM>_<誰の・何の>_handoff.md` のみに置く。** `/tmp`・`.agent-room/<repo>/handoffs/` の旧記録は移す。
+- **handoff は `~/Develop/.handoffs/<repo>/<YYYY-MM-DD-HHMM>_<誰の・何の>_handoff.md` のみに置く。**
 - 作業の前に `~/Develop/develop-meta/docs/agents/develop-common-rules.md` の該当節を読む。
 
 ### 2.1 Subagent の使い分け
 <!-- island -->
 
-- Claude / Codex は、新機能・原因未確定のバグ・複数ファイル・DB・権限・外部API・状態管理・UI・設計判断・複数観点レビューで subagent を使ってよい。typo・1ファイル数行・設定値だけ、または owner が不要と言えば省く。委任は狭く切り、統合判断と最終diffは親が持つ。委任・agent-room・TGLは `~/Develop/develop-meta/docs/collaboration.md`。
+- Claude / Codex は、新機能・原因未確定のバグ・複数ファイル・DB・権限・外部API・状態管理・UI・設計判断・複数観点レビューで subagent を使ってよい。typo・1ファイル数行・設定値だけ、または owner が不要と言えば省く。委任は狭く切り、統合判断と最終diffは親が持つ。委任と独立レビューは `~/Develop/develop-meta/docs/collaboration.md`。
 
 ### hook / headless
 <!-- island -->
@@ -89,13 +89,12 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - 編集は `.claude/worktrees/<name>`。直後に `git rev-parse --show-toplevel`。既存 dirty・他 session の worktree・未確定 asset を保護する。
 - 一時領域は repo・lane を特定して記録。テストは共通 helper。Cargo target は `/tmp` 禁止。
 - `git merge --ff-only`。統合先は `~/Develop/develop-meta/config/projects.json` と `.config/develop-tools.json` の `integrationBranch`（未指定は main）。develop があれば main は Release 時だけ。
-- 個人 private は検証後に統合・push・cleanup 可。Miraius-LLC 所有・共同開発は統合前確認（CI 緑の Renovate patch/minor automerge と Formation Shipper は例外）。major は owner 承認。
+- 個人 private は検証後に統合・push・cleanup 可。Miraius-LLC 所有・共同開発は統合前確認（CI 緑の Renovate patch/minor automerge は例外）。major は owner 承認。
 - push は集約。CI 先行も許可先のみ、本番連動は所定の事前承認後。Release 前 dispatch は各 commit 1 回、通常 PR なし。
 
 ### 6.1 review と完走
 <!-- island -->
 
-- 外部 review・調査は対象 repo で `agent-room delegate`。本文に対象、観点、`repo:<project>`、read-only/work 境界。
 - 設計と出荷の review は、量はリスクに比例させ、観点は常に誤動作と 4 点（保守コスト・必要性・後の実装者・責務。中身は詳細の「美しく作る」）を見る。
-- Formation member は検証・commit・報告まで。統合・push・回収は司令塔側。完走は `shimekukuri`、後戻りしにくい判断は owner。
+- member（委任先）は検証・commit・報告まで。統合・push・回収は依頼した側。完走は `shimekukuri`、後戻りしにくい判断は owner。
 <!-- END develop-tools:AGENTS.md -->

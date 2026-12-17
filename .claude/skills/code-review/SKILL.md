@@ -94,6 +94,6 @@ Reporting them separately stops one axis from masking the other.
 
 `~/Develop/` 配下の通常依頼は `code-review` を入口とする。明示指定は指定先を優先する。~/Develop/ の外では、この skill を入口にしない。
 
-本skillで固定差分のStandards/Specを確認し、独立reviewはDevelop 共通規約のagent-room delegateで依頼・回収する。必要手順を一度だけ満たし、共通skillへ戻る循環を作らない。明示指定時もDevelop 共通の承認・検証・独立reviewのgateを維持する。必須手順と共存できない場合は当該組の有効化を保留し、Formationでは司令塔へ報告する。
+本skillで固定差分のStandards/Specを確認し、独立レビューを依頼し、根拠と指摘を確認する（`~/Develop/develop-meta/docs/collaboration.md`）。必要手順を一度だけ満たし、共通skillへ戻る循環を作らない。明示指定時もDevelop 共通の承認・検証・独立reviewのgateを維持する。必須手順と共存できない場合は当該組の有効化を保留し、依頼者へ報告する。
 
 Standards の出どころには、repo の文書に加えて `~/Develop/develop-meta/AGENTS.md` §3.1 と `~/Develop/develop-meta/docs/develop-tool-design.md` を必ず含める。
