@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=69eb11ceefff56d7101412c2ffc5a0b9ad0568c0240bd3f0d5b172472dd76946 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=22c9d94e786e33bc2c32b6ead12f9263c8dd55f9e3557f29e371b7c440888fa0 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -43,7 +43,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 <!-- island -->
 
 - repo の状態・CI の時間と費用・文書の残り・依存の滞り・クラウドの台帳を知りたいときは develop-island-cli skill（island / infra の読み取り）を使う。
-- 範囲内で原因を直す。範囲外の refactoring は承認後。依存は日数で止めず検査・review で判断。
+- 範囲内で原因を直す。範囲外の refactoring は承認後。依存は日数で止めず検査・review で判断（Rust の crate は Cargo の待ち 3 日の範囲だけ待つ）。
 - 責務の骨格（module・package・domain）は、5 年使える土台として設計し、遠回りしても今後の汎用に効く形に踏み固める。要らなくなった実装は断捨離して消し、削除は実装と同じ価値の仕事として扱う。どちらも中身は詳細の「美しく作る」。
 - 道具の実装・review 前に `~/Develop/develop-meta/docs/develop-tool-design.md`。正本1か所、性能は前後実測、安全の検査を維持。
 - 道具・script は sh・TS（Bun）・Rust で書く（develop-meta ADR-0040 §6）。他の言語（とくに全機で runtime を保証しない Python）は、用途と目的が絞られ理由がある時（連携先の言語に合わせる等）と外来 skill の同梱物に限る。
