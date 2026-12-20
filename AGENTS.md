@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=69eb11ceefff56d7101412c2ffc5a0b9ad0568c0240bd3f0d5b172472dd76946 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=ea8417ae81657b5881d57ae3d47b56e137d1f3101ef33a7fc914a5b8e66f2f50 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -91,10 +91,12 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - `git merge --ff-only`。統合先は `~/Develop/develop-meta/config/projects.json` と `.config/develop-tools.json` の `integrationBranch`（未指定は main）。develop があれば main は Release 時だけ。
 - 個人 private は検証後に統合・push・cleanup 可。Miraius-LLC 所有・共同開発は統合前確認（CI 緑の Renovate patch/minor automerge は例外）。major は owner 承認。
 - push は集約。CI 先行も許可先のみ、本番連動は所定の事前承認後。Release 前 dispatch は各 commit 1 回、通常 PR なし。
+- 版の上げ方: 互換に関わる変更は minor、bug 修正・依存の更新・軽微な修正は patch。通常の進行は patch（線引きは詳細の §5.1）。
 
 ### 6.1 review と完走
 <!-- island -->
 
 - 設計と出荷の review は、量はリスクに比例させ、観点は常に誤動作と 4 点（保守コスト・必要性・後の実装者・責務。中身は詳細の「美しく作る」）を見る。
 - member（委任先）は検証・commit・報告まで。統合・push・回収は依頼した側。完走は `shimekukuri`、後戻りしにくい判断は owner。
+- 共有の連絡の道具（司令塔・窓の連絡と Task）に関することで一時 script を作らない（受信の見回り・知らせ直し・報告の集め直し・窓の巡回など）。使いたくなったら、その道具の仕組みの欠陥として、道具の司令塔へ伝える（詳細の §6.1）。
 <!-- END develop-tools:AGENTS.md -->
