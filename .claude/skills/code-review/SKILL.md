@@ -97,3 +97,7 @@ Reporting them separately stops one axis from masking the other.
 本skillで固定差分のStandards/Specを確認し、独立レビューを依頼し、根拠と指摘を確認する（`~/Develop/develop-meta/docs/collaboration.md`）。必要手順を一度だけ満たし、共通skillへ戻る循環を作らない。明示指定時もDevelop 共通の承認・検証・独立reviewのgateを維持する。必須手順と共存できない場合は当該組の有効化を保留し、依頼者へ報告する。
 
 Standards の出どころには、repo の文書に加えて `~/Develop/develop-meta/AGENTS.md` §3.1 と `~/Develop/develop-meta/docs/develop-tool-design.md` を必ず含める。
+
+- Develop では上流本文の `/setup-matt-pocock-skills` 呼出しを行わない。tracker は repo の `AGENTS.md` と既存の設定を読む。Issue・Draft PR を作らない repo では、依頼・依存関係・次の一手・完了条件を root `TODO.md` に置いて進める。条件を検証して達成した項目を閉じ、成果は `CHANGELOG.md` / git log に残す。tracker の未設定だけを理由に作業を止めたり、新しい tracker を導入したりしない。
+
+- Develop の Spec 探索順は、依頼で指定した仕様 → 変更に対応する `openspec/changes/<change>/` の proposal・specs・tasks と `openspec/specs/` の現行契約 → 既存 tracker / `TODO.md` の完了条件 → `docs/` の関連仕様・ADR。これらを確認しても無いときだけ依頼者に尋ねる。レビューのためだけに新しい OpenSpec change は作らない。

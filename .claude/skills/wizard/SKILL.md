@@ -42,3 +42,44 @@ Hold the bar the template sets: open the URL before asking for its value, use `a
 - `chmod +x <script>`.
 - Don't run it end-to-end yourself: it opens browsers and blocks on human input. Trace it statically instead: every value from step 1 is captured and lands where step 1 said, and every `set_secret` name exactly matches a `secrets.*` reference in CI.
 - Tell the user how to run it. If it's a repeatable setup path, commit it and link it from the README so the next person runs the script instead of asking an AI.
+
+<fujii-notes>
+
+## Develop で生成する wizard の補正
+
+上流の `template.sh` は取得元として保持する。Develop でコピーした wizard には以下を適用する。この補正に限り「library を変更しない」より優先する。
+
+- `write_env` はローカルへの保存で、GitHub への送信の承認ではない。すべての `set_secret` / `set_var` の直前に、確認済みの対象 repo と名前を示した `confirm` を置く。値は表示しない。拒否した項目は `SKIPPED` に入れ、送信しない。
+- たとえば Stripe の例の `set_secret` 行は次に置き換える。`github_repo` は事前に確認した送信先で、`gh` が使用する repo と一致させる。認証できなければ個人アカウントへの自動ログインは行わない。
+
+~~~bash
+if confirm "Set GitHub secret STRIPE_SECRET_KEY in $github_repo?"; then
+  set_secret STRIPE_SECRET_KEY "$STRIPE_SECRET_KEY"
+else
+  SKIPPED+=("GitHub secret STRIPE_SECRET_KEY (not approved)")
+fi
+~~~
+
+- コピーした library の `finish` は次へ置き換える。`gh` の未導入・未認証・送信失敗・確認拒否があれば未完了の項目を返し、完了と表示しない。再開時はその項目の対象と現在の状態を確認し、送信直前の確認から進める。
+
+~~~bash
+finish() {
+  _clear
+  if (( ${#SKIPPED[@]} )); then
+    warn "Setup incomplete; still to do:"
+    for s in "${SKIPPED[@]}"; do note "  - $s"; done
+    return 1
+  fi
+  printf '\n%s%s  ✓ Setup complete%s\n' "$BOLD" "$GREEN" "$RESET"
+  if (( ${#WRITTEN_ENV[@]} )); then
+    note "wrote ${#WRITTEN_ENV[@]} value(s) to $ENV_FILE: ${WRITTEN_ENV[*]}"
+  fi
+  if (( ${#WRITTEN_SECRET[@]} )); then
+    note "set ${#WRITTEN_SECRET[@]} GitHub secret(s): ${WRITTEN_SECRET[*]}"
+  fi
+}
+~~~
+
+生成後は `bash -n` と静的な経路確認で、送信前の確認・拒否時の未送信・未完了表示を確かめる。実際の secret や外部 API を試験に使わない。
+
+</fujii-notes>

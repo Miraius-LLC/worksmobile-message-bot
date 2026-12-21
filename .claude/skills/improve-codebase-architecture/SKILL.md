@@ -73,6 +73,6 @@ Side effects happen inline as decisions crystallize:
 <fujii-notes>
 
 - `CONTEXT.md` に領域ごとの用語集（例: `docs/domain/glossary-*.md`）への地図がある場合は、作業に関わる領域の用語集も地図からたどって読む。
-- その場合、用語の追加・修正はその語の領域の用語集に書き、`CONTEXT.md` には地図と領域をまたぐ語だけを置く。地図が無い場合は従来の手順に従う。
+- その場合、用語の追加・修正はその語の領域の用語集に書き、`CONTEXT.md` には地図と領域をまたぐ語だけを置く。地図が無い場合は用語を `CONTEXT.md` に書く。上流本文の `GLOSSARY.md` の作成・更新指示もこの正本へ読み替え、新しい用語集を別に作らない。
 
 </fujii-notes>

@@ -1,8 +1,8 @@
 {
-  "version": "0.6.42",
+  "version": "0.6.43",
   "sha256": {
-    "x86_64-unknown-linux-gnu": "97dead7727a087fa560d5d5be65e57b5ab6fd3e6cb87da61543a9deed109f3c1",
-    "aarch64-apple-darwin": "1d4b745620d61b630b1a931d0061768f7308e9e2c4545adc1727c296e0b810d9"
+    "x86_64-unknown-linux-gnu": "57c5fdde9ba1917dcd186f50ee7279a5e8be7ed037c7f9e12176d6e24c1b7dd8",
+    "aarch64-apple-darwin": "184c4f26ec5869ca17d84287511ae510fa7af9d5c01c6654711ab27d47689fdf"
   },
   "adrMigratedThrough": 9,
   "adrReservedNumbers": [],

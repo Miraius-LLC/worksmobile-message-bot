@@ -50,3 +50,5 @@ When the shape of that interface is itself in question (how deep the module is, 
 project全suite要求は、Develop 共通の変更crateを限った検査と衝突する。~/Develop/ 内のRust作業は変更したcrateについて `cargo test -p <crate>`・`cargo fmt -p <crate> --check`・`cargo clippy -p <crate> --all-targets -- -D warnings` を正とし、全体検証はCIへ委ねる。`--workspace` / `--all` やworkspace rootでの `-p` なし検証は実行しない。
 
 明示指定された場合も、~/Develop/ 内ではこのcrateを限った検査を保つ。明示指定の経路でも本notesとDevelop 共通のgateを確認し、全suite要求を黙って読み替えない。必要手順と両立できなければ実行前に停止し、当該組の有効化を保留する。委任された作業では依頼した側へRED（継続可）またはBLOCKED（停止）で報告し、判断を仰ぐ。
+
+- Develop では上流本文の `GLOSSARY.md` を repo の `CONTEXT.md`（領域別の用語集への参照があればその参照先）へ読み替える。用語の正本を別に作らない。

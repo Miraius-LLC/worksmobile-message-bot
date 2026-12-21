@@ -75,8 +75,12 @@ express cleanly here: duplicate view IDs, duplicate focus IDs, focus IDs that do
 not exist in the diagram's semantic collection, and duplicate authored
 relationship IDs within the mode's relationship collection.
 
-`bun run test` runs the generator in check mode and fails when the committed
-validators drift from their schemas.
+For schema maintenance in the source skill, install its declared development
+dependencies and run `bun run check:validators` from the skill directory. This
+checks whether the committed validators drift from their schemas. The full
+`bun run test` suite additionally requires `test/`, which is excluded from the
+distributed skill. Diagram authors use the shipped renderer for runtime
+validation; they do not need the maintenance test suite.
 
 ## Error format
 
