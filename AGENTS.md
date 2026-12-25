@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=1e554d2e9b654bc226d7a6a852ffe9057b167567da3749ad28bacc0bbec6baa4 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=85dbc87d6d30ae8e4678740a7ca4cb5144b1c37012b474d1cb5b27671e76cee4 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -46,7 +46,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - 範囲内で原因を直す。範囲外の refactoring は承認後。依存は日数で止めず検査・review で判断。
 - 責務の骨格（module・package・domain）は、5 年使える土台として設計し、遠回りしても今後の汎用に効く形に踏み固める。要らなくなった実装は断捨離して消し、削除は実装と同じ価値の仕事として扱う。どちらも中身は詳細の「美しく作る」。
 - 道具の実装・review 前に `~/Develop/develop-meta/docs/develop-tool-design.md`。正本1か所、性能は前後実測、安全の検査を維持。
-- 道具・script は sh・TS（Bun）・Rust で書く（develop-meta ADR-0040 §6）。他の言語（とくに全機で runtime を保証しない Python）は、用途と目的が絞られ理由がある時（連携先の言語に合わせる等）と外来 skill の同梱物に限る。
+- 道具・script・試験の fixture・測定は sh・TS（Bun）・Rust で書く（develop-meta ADR-0040 §6）。`.py` は CI の `develop-docs-check` が落とし、例外は `.config/develop-tools.json` の `python.allowed` に path と reason を足す。他の言語（とくに全機で runtime を保証しない Python）は、用途と目的が絞られ理由がある時（連携先の言語に合わせる等）と外来 skill の同梱物に限る。
 - データ・権限・本番・配布の判定は壊してテストで落とす。既存で証明済み・文言や表示のみなら試験追加不要。
 - review の blocker は範囲内の誤動作（再現・コード・仕様）か、詳細の「美しく作る」違反（`file:line`）。他は理由付きで閉じる。再 review は修正と影響範囲、解決済みは新根拠がある時だけ。判定が割れたら owner へ。
 - lint・整形は repo の宣言に従う。CSS は Biome。
@@ -86,7 +86,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 ### 5.1 Git と worktree
 <!-- island -->
 
-- 編集は `.claude/worktrees/<name>`。直後に `git rev-parse --show-toplevel`。既存 dirty・他 session の worktree・未確定 asset を保護する。
+- 編集は `.claude/worktrees/<name>`。直後に `git rev-parse --show-toplevel`。既存 dirty・他 session の worktree・未確定 asset を保護する。作業用 worktree は branch なしで作り、名前付き branch は統合先と意図のある物（PR・受け渡し・長期）に限る。
 - 一時領域は repo・lane を特定して記録。テストは共通 helper。Cargo target は `/tmp` 禁止。
 - `git merge --ff-only`。統合先は `~/Develop/develop-meta/config/projects.json` と `.config/develop-tools.json` の `integrationBranch`（未指定は main）。develop があれば main は Release 時だけ。
 - 個人 private は検証後に統合・push・cleanup 可。Miraius-LLC 所有・共同開発は統合前確認（CI 緑の Renovate patch/minor automerge は例外）。major は owner 承認。
