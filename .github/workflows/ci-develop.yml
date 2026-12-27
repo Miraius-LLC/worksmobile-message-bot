@@ -1,4 +1,4 @@
-# <!-- BEGIN develop-tools:ci-develop:standard v1 sha256=6c187d1593113dd558182c439a04b448e5ca12b4291526bd0aedada63a425247 -->
+# <!-- BEGIN develop-tools:ci-develop:standard v1 sha256=92089c1428b17a6d722013137e0d188e138bb0804c25b12f787051d816413dc6 -->
 name: CI (develop)
 
 # develop の push と PR で走らせる軽い CI の標準の区画。develop-sync が .config/develop-tools.json の ci 宣言から作る。
@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           ref: ${{ github.sha }}
-      - uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
+      - uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
       - name: gitleaks
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -67,7 +67,7 @@ jobs:
           gitleaks git . --redact --no-banner "$@" --log-opts=--all
       # 公開版の形: .config/develop-tools.json の版で固定した道具を入れ、変わった文書を見る。
       - name: Install develop tools
-        uses: fujimogn/develop-tools-action@580673a748158e54d5787b5ca90816434ce84a72 # v0.3.13
+        uses: fujimogn/develop-tools-action@378b4968736bc38b93fd971ff8abd1692ffa6085 # v0.3.14
       - name: Check tracked documentation
         if: github.event_name == 'push'
         run: develop-docs-check --tracked
