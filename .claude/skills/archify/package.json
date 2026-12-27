@@ -17,7 +17,7 @@
     "render:examples": "bun scripts/render-examples.mjs"
   },
   "devDependencies": {
-    "ajv": "^8.20.0"
+    "ajv": "^8.21.0"
   },
   "packageManager": "bun@1.5.0"
 }

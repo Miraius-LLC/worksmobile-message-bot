@@ -18,7 +18,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 - callback の検証順、同期転送、失敗時の dedup 解除は [受信・転送仕様](./docs/reference/callback.md) と [ADR-0004](./docs/adr/0004-callback-dedup-in-memory-5min.md)・[ADR-0005](./docs/adr/0005-forward-callback-to-upstream.md) に従う。LINE WORKS の自動再送は前提にしない。
 - Workers と Cloud Run の両方をサポートする。採用環境を repo 内で固定しない。
 
-<!-- BEGIN develop-tools:AGENTS.md v1 sha256=85dbc87d6d30ae8e4678740a7ca4cb5144b1c37012b474d1cb5b27671e76cee4 -->
+<!-- BEGIN develop-tools:AGENTS.md v1 sha256=f5a0921dbbe9e9a42e27ff0f332846a2be300a7e4c5630224775f2a9db73f111 -->
 ### 1.1 Develop で共通の開始と記録
 <!-- island -->
 
@@ -59,7 +59,7 @@ Claude Code は `CLAUDE.md` から本ファイルを読み込む。Codex / agy �
 ### 3.3 守りは修正コストで選ぶ
 <!-- island -->
 
-オーナー自身の反省であり、繰り返してはならないこと。
+この節は、過去の失敗を繰り返さないための判断基準を定める。
 
 - 守る対象は、利用者（社内の職員を含む）とそのデータ・権限・本番・配布・秘密・物理の機材・取り返しのつかない操作。守りを足す前に、このどれを守るかを言う。言えない守りは足さない。
 - 守りの重さは、操作の頻度と取り返しのつかなさで決める。めったに無く影響の大きい操作は狭く守り、毎日の操作は既にある権限や文脈から導いて、手順を増やさない。
