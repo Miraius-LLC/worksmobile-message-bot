@@ -19,6 +19,12 @@ _with_dev_env_run() {
 
   # Preserve caller/mise priority; headless shells may omit Homebrew entirely.
   for _with_dev_env_brew_bin in /home/linuxbrew/.linuxbrew/bin /opt/homebrew/bin /usr/local/bin; do
+    case "$_with_dev_env_brew_bin" in
+      /home/linuxbrew/.linuxbrew/bin)
+        # On macOS, touching /home can trigger autofs.
+        [ "$(uname -s 2>/dev/null || /usr/bin/uname -s 2>/dev/null)" = Linux ] || continue
+        ;;
+    esac
     if [ -d "$_with_dev_env_brew_bin" ]; then
       case ":$PATH:" in
         *:"$_with_dev_env_brew_bin":*) ;;
