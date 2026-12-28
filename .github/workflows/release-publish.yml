@@ -66,7 +66,7 @@ jobs:
           git fetch --no-tags origin main:refs/remotes/origin/main
           git merge-base --is-ancestor "$tagged" refs/remotes/origin/main
       - name: Install develop tools
-        uses: fujimogn/develop-tools-action@378b4968736bc38b93fd971ff8abd1692ffa6085 # v0.3.14
+        uses: fujimogn/develop-tools-action@4838c220a046b35c1178422dbb87262809415c1d # v0.3.15
       # 軽量 tag の %(contents) は commit の message になるので、注釈の有無は object の型で見る。
       - name: Release 本文を作る
         run: |
