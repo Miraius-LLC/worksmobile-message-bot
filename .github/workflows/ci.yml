@@ -13,15 +13,13 @@ jobs:
     name: Type check + Lint + Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint GitHub Actions workflows
-        uses: raven-actions/actionlint@v2
-
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
       - name: Resolve Bun version
         id: develop-bun-version
         run: sh scripts/ci-tool-version.sh bun >> "$GITHUB_OUTPUT"
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: ${{ steps.develop-bun-version.outputs.version }}
 
