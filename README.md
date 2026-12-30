@@ -21,7 +21,7 @@
 
 ## セットアップ手順
 
-事前に [Bun](https://bun.sh/) をインストール (`.config/mise.toml` の `[tools].bun` を読む [mise](https://mise.jdx.dev/) を推奨)。
+事前に [Bun](https://bun.com/) をインストール (`.config/mise.toml` の `[tools].bun` を読む [mise](https://mise.jdx.dev/) を推奨)。
 
 ```zsh
 # 1. クローン
@@ -57,7 +57,7 @@ Cloud Run の再開手順は[デプロイ手順](./docs/operations/deploy-cloud-
 ## 技術スタック
 
 - **実行基盤**: Cloudflare Workers / Google Cloud Run
-- **ランタイム**: Workers runtime / [Bun](https://bun.sh/) 1.4.x（Cloud Run・ローカル）
+- **ランタイム**: Workers runtime / [Bun](https://bun.com/) 1.5.x（Cloud Run・ローカル）
 - **言語**: TypeScript (ESM, strict)
 - **HTTP フレームワーク**: [Hono](https://hono.dev/)（Workers と Cloud Run で共通 app を実行）
 - **検証**: [Zod](https://zod.dev/) + [@hono/zod-validator](https://github.com/honojs/middleware/tree/main/packages/zod-validator)

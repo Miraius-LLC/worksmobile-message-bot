@@ -6,6 +6,8 @@ LINE WORKS Bot Webhook サーバーの整備履歴。完了の節目だけを残
 
 ## 2026-12
 
+- **Bun 1.5.x + Cloud Run の実行環境を揃えた（2026-12-30/⏳）**: mise・Docker・Cloud Build を Bun 1.5.0 に揃え、型宣言を `@types/bun` に移した。
+
 - **Hono と検査・ビルドの依存を更新した（2026-12-30/⏳）**: Hono 4.13.28、`@hono/node-server` 2.2.0、`@hono/zod-validator` 0.9.3、Wrangler 4.177.0 に更新した。Biome 2.6.12 と schema を揃え、CI の Actions を同じ major 内の SHA に固定した。
 
 - **CodeGraph と Graphify を撤去した（2026-12-01/⏳、藤井決定）**: リポジトリ固有の設定と対応する検査を撤去し、生成物の Git 除外は保持した。

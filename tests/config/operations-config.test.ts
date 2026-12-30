@@ -110,7 +110,7 @@ describe('public repository contract', () => {
 
     // docs は patch を追わず minor 系列 (例: 1.4.x) で表記する
     const series = `${bunVersion?.split('.').slice(0, 2).join('.')}.x`
-    expect(readme).toContain(`[Bun](https://bun.sh/) ${series}`)
+    expect(readme).toContain(`[Bun](https://bun.com/) ${series}`)
     expect(changelog).toContain(`Bun ${series} + Cloud Run`)
   })
 

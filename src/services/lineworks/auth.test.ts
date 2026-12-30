@@ -128,14 +128,14 @@ describe('services/lineworks/auth', () => {
     globalThis.fetch = mock(
       async () => new Response('forbidden', { status: 403 }),
     ) as unknown as typeof globalThis.fetch
-    expect(getServerToken()).rejects.toThrow(/status=403/)
+    await expect(getServerToken()).rejects.toThrow(/status=403/)
   })
 
   test('access_token がレスポンスに含まれない時も throw', async () => {
     globalThis.fetch = mock(
       async () => new Response(JSON.stringify({}), { status: 200 }),
     ) as unknown as typeof globalThis.fetch
-    expect(getServerToken()).rejects.toThrow(/アクセストークン/)
+    await expect(getServerToken()).rejects.toThrow(/アクセストークン/)
   })
 })
 

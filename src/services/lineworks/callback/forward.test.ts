@@ -192,14 +192,14 @@ describe('forwardEventToUpstream: Cloudflare Access の service token', () => {
 
   test('403 は throw する (黙って 200 を返すと callback が消える)', async () => {
     stubFetch(403)
-    expect(forwardEventToUpstream(RAW_BODY, SIGNATURE)).rejects.toThrow(
+    await expect(forwardEventToUpstream(RAW_BODY, SIGNATURE)).rejects.toThrow(
       /forward to upstream rejected: 403/,
     )
   })
 
   test('401 も throw する', async () => {
     stubFetch(401)
-    expect(forwardEventToUpstream(RAW_BODY, SIGNATURE)).rejects.toThrow(
+    await expect(forwardEventToUpstream(RAW_BODY, SIGNATURE)).rejects.toThrow(
       /forward to upstream rejected: 401/,
     )
   })

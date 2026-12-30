@@ -27,7 +27,7 @@
       "@/*": ["./src/*"]
     },
 
-    "types": ["bun-types"]
+    "types": ["bun"]
   },
   "include": ["src/**/*", "tests/**/*", "scripts/**/*"],
   "exclude": [

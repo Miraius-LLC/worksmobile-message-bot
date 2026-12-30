@@ -42,7 +42,7 @@ describe('services/lineworks/attachment', () => {
       globalThis.fetch = mock(
         async () => new Response(JSON.stringify({}), { status: 200 }),
       ) as unknown as typeof globalThis.fetch
-      expect(uploadAttachment('tok', new Blob(['x']), 'x.txt')).rejects.toThrow(/uploadUrl/)
+      await expect(uploadAttachment('tok', new Blob(['x']), 'x.txt')).rejects.toThrow(/uploadUrl/)
     })
 
     test('multipart のフィールドは resourceName + file の 2 つで filename が乗る', async () => {
@@ -129,7 +129,7 @@ describe('services/lineworks/attachment', () => {
       globalThis.fetch = mock(
         async () => new Response(null, { status: 302 }),
       ) as unknown as typeof globalThis.fetch
-      expect(resolveDownloadUrl('tok', 'F1')).rejects.toThrow(/Location/)
+      await expect(resolveDownloadUrl('tok', 'F1')).rejects.toThrow(/Location/)
     })
 
     test('upstream 失敗は LineWorksApiError', async () => {
